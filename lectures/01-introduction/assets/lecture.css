@@ -196,3 +196,10 @@
 .reveal .credentials-rule p { margin:0; font-size:26px; line-height:1.35; }
 .reveal .credentials-slide pre.http { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #d0d7de; border-radius:4px; background:#fff; box-shadow:none; color:#003b4f; }
 .reveal .credentials-slide pre.http code { padding:0; background:transparent; }
+.reveal .credentials-table table { width:100%; font-size:21px; margin:14px 0 0; }
+.reveal .credentials-table th, .reveal .credentials-table td { padding:0.28em 0.6em; }
+.reveal .credentials-table code { font-size:0.88em; }
+.reveal .credentials-slide .credentials-rule { margin-top:16px; padding:9px 18px; }
+.reveal .credentials-slide .credentials-rule p { font-size:23px; }
+/* Slides that run the course backend locally (code/01-introduction). */
+.reveal .slides section.local-demo::after { content:"● Lokalni primjer · code/01-introduction"; position:absolute; top:-30px; right:40px; padding:0.15em 0.7em; border-radius:999px; background:#f2b134; color:#2a1d00; font-size:16px; font-weight:700; line-height:1.3; letter-spacing:0.02em; }

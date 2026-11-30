@@ -386,7 +386,7 @@ Očekivano obrazloženje: Ne. Zaglavlje opisuje sadržaj, ne preoblikuje ga.
 Izvori: [MDN: Content-Type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type); [MDN: Accept](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept).
 :::
 
-## Naš nastavni backend {#s03}
+## Naš nastavni backend {#s03 .local-demo}
 
 **Dosad:** DummyJSON, tuđi gotov backend na internetu.<br>
 **Od sada:** naš backend, Node.js program iz mape `code/01-introduction`.<br>
@@ -410,7 +410,7 @@ Očekivano obrazloženje: Da. Ovdje su preglednik i backend na istom prijenosnik
 Izvori: [MDN: Overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview); [MDN: Proxy servers and tunneling](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling).
 :::
 
-## Utipkajmo HTTP zahtjev ručno {#rucni-zahtjev .demonstration-slide .manual-http-slide}
+## Utipkajmo HTTP zahtjev ručno {#rucni-zahtjev .local-demo .demonstration-slide .manual-http-slide}
 
 Pokrenemo backend (`cd code/01-introduction`{.cmd}, zatim `npm start`{.cmd}), pa u drugom terminalu otvorimo vezu:
 
@@ -477,7 +477,7 @@ Očekivano obrazloženje: Ne. Omogućuje prijenos, a sadržaj i ishod utvrđuje 
 Izvori: [MDN: TCP](https://developer.mozilla.org/en-US/docs/Glossary/TCP); [MDN: Overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview).
 :::
 
-## Program, proces i računalo {#s04 .process-slide}
+## Program, proces i računalo {#s04 .local-demo .process-slide}
 
 ![](assets/program-process.hr.svg){height=440 fig-alt="Jedno računalo: na disku je program server.mjs. Pokrenut dvaput, daje dva procesa u radnoj memoriji, A na portu 3000 i B na portu 3001, svaki s vlastitim podacima. Preglednik i nc također su procesi; zahtjev na port 3000 stiže samo procesu A."}
 
@@ -615,7 +615,7 @@ Očekivano obrazloženje: Oblik svakog elementa, konkurentni pozivi i aktualnost
 Izvori: [MDN: Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
 :::
 
-## Isti zahtjev, četiri ishoda {#s33 .demonstration-slide .two-phase-slide}
+## Isti zahtjev, četiri ishoda {#s33 .local-demo .demonstration-slide .two-phase-slide}
 
 Svaki gumb na našem backendu šalje `GET /products`; backend namjerno odgovara drukčije. Stranica koristi kod s prethodnog slajda.
 
@@ -880,7 +880,7 @@ Očekivano obrazloženje: Ne. Server provjerava sesiju i dopuštenja za konkretn
 Izvori: [MDN: Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies).
 :::
 
-## Jedna TCP veza, više HTTP zahtjeva {#s25}
+## Jedna TCP veza, više HTTP zahtjeva {#s25 .local-demo}
 
 ![](assets/connection.hr.svg){height=300 fig-alt="Dva zahtjeva i dva odgovora unutar iste otvorene TCP veze."}
 
@@ -964,10 +964,7 @@ fetch("http://localhost:3000/cart", {
 });
 ```
 
-[axios: `withCredentials: true`]{.axios-note}
-
-- `"same-origin"` (default): kolačići samo za isto podrijetlo
-- `"include"`: i za drugo podrijetlo
+[axios: `withCredentials: true` · default `"same-origin"`: kolačići samo za isto podrijetlo]{.axios-note}
 :::
 
 ::: {.column width="53%"}
@@ -978,20 +975,27 @@ Access-Control-Allow-Origin: http://localhost:5173
 Access-Control-Allow-Credentials: true
 ```
 
-- podrijetlo točno navedeno, **ne `*`**
-- bez oba zaglavlja naš kod ne dobiva odgovor
+[podrijetlo točno navedeno, **ne `*`**]{.axios-note}
 :::
 ::::
 
+::: {.credentials-table}
+| Na drugo podrijetlo | Tko odlučuje |
+|---|---|
+| **Slanje** kolačića (`Cookie`) | naš kod: `credentials: "include"` |
+| **Spremanje** kolačića (`Set-Cookie`) | naš kod: `credentials: "include"` |
+| **Čitanje** odgovora u našem kodu | naš kod **i** backend: `"include"` + oba zaglavlja |
+:::
+
 ::: {.credentials-rule}
-Kolačić je poslan i zahtjev obrađen već zbog `credentials`. Zaglavlja odlučuju samo smije li naš kod **pročitati** odgovor.
+Kolačić je poslan i zahtjev obrađen već zbog `credentials`; backend odlučuje samo o **čitanju**.
 :::
 
 ::: {.notes}
 Skripta: [Kolačići na drugo podrijetlo](chapter.hr.qmd#s27cred).
 Vrijeme: 99–101 min (2 min).
 
-Lijevo je ono što piše frontend, desno ono što šalje backend. `credentials` ne putuje mrežom: pregledniku kaže smije li dodati zaglavlje `Cookie` i spremiti `Set-Cookie`. Treća vrijednost, `"omit"`, nikad ne šalje kolačiće. U axiosu je isto `withCredentials: true`; zadano `false` odgovara `"same-origin"`.
+Lijevo je ono što piše frontend, desno ono što šalje backend. Tablica vrijedi za jednostavne zahtjeve između podrijetla istog mjesta (*same-site*), kao localhost:5173 i :3000. Ograde: kod zahtjeva s preflightom (JSON tijelo, vlastita zaglavlja) backend mora dopustiti kolačiće već u odgovoru na `OPTIONS`, inače se stvarni zahtjev ne šalje; SameSite i blokiranje kolačića trećih strana mogu spriječiti slanje ili spremanje bez obzira na kod i zaglavlja. `credentials` ne putuje mrežom: pregledniku kaže smije li dodati zaglavlje `Cookie` i spremiti `Set-Cookie`. Treća vrijednost, `"omit"`, nikad ne šalje kolačiće. U axiosu je isto `withCredentials: true`; zadano `false` odgovara `"same-origin"`.
 
 Pitanje: Frontend šalje `credentials: "include"`, a backend vraća `Access-Control-Allow-Origin: *` i `Access-Control-Allow-Credentials: true`. Što dobiva naš kod i je li backend obradio zahtjev?
 

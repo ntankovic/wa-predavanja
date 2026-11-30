@@ -16,7 +16,7 @@ Pristup: 2026-10-27. **Mreža je u ovoj sesiji bila blokirana: nijedan vanjski i
 | OWASP Secrets Management Cheat Sheet | https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html | rukovanje tajnama, rotacija | neprovjereno |
 | Node.js: `--env-file` (od 20.6.0) | https://nodejs.org/api/cli.html#--env-fileconfig | učitavanje `.env` | ponašanje provjereno lokalno (20.11); URL neprovjeren |
 | Node.js: `server.close()`, signal events, `node:test` | https://nodejs.org/api/http.html#serverclosecallback · https://nodejs.org/api/process.html#signal-events · https://nodejs.org/api/test.html | uredno gašenje, SIGINT/SIGTERM, test runner | ponašanje provjereno lokalno; tvrdnja „od Node 19 close() zatvara neaktivne veze” po znanju, ponašanje na 20.11 potvrđeno |
-| Fastify: Routes, Server, Reply | https://fastify.dev/docs/latest/Reference/ | API u skici s32; parsiranje JSON-a, `app.close()`, 500 za neuhvaćenu grešku | **neprovjereno, skica nije pokrenuta** |
+| Fastify: Routes, Server, Reply | https://fastify.dev/docs/latest/Reference/ | API u skici s32; parsiranje JSON-a, `app.close()`, 500 za neuhvaćenu grešku | skica pokrenuta 25. 11. 2026. (fastify 5.12.8, Node 20.11): 200, 201, 409, 400 za prekinuti JSON, 415 za tijelo bez JSON `Content-Type`, `app.close()` na SIGINT; dokumentacija nije otvorena |
 
 ## Lokalno provjerene tvrdnje (Node.js v20.11.0, macOS)
 
@@ -34,6 +34,6 @@ Svi dijagrami su originalni (vidi `illustrations.md`); nema vanjskih slika ni pr
 
 ## Claims requiring verification
 
-- Fastify skica (s32) i tablica s33 (ugrađeno parsiranje, 415/400 za tijelo, `logger: true`, `app.close()`).
+- Tablica s33: `logger: true` nije zasebno provjeren (skica je pokrenuta s `logger: false`).
 - Svi vanjski URL-ovi gore.
 - PowerShell naredba `$env:PORT=3001; npm start`.

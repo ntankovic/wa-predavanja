@@ -945,6 +945,16 @@ Access-Control-Allow-Credentials: true
 
 Uz kolačiće `*` nije dopušten: podrijetlo mora biti navedeno točno. Ako bilo što od toga nedostaje, `fetch` završava s `TypeError`, kao kod običnog CORS-a.
 
+Pravila za drugo podrijetlo možemo sažeti ovako:
+
+| Na drugo podrijetlo | Tko odlučuje |
+|---|---|
+| Slanje kolačića (`Cookie`) | naš kod: `credentials: "include"` |
+| Spremanje kolačića (`Set-Cookie`) | naš kod: `credentials: "include"` |
+| Čitanje odgovora u našem kodu | naš kod i backend: `"include"` i oba zaglavlja |
+
+Tablica vrijedi za jednostavne zahtjeve unutar istog mjesta (*same-site*), kao u našem primjeru. Kod zahtjeva s preflightom backend mora dopustiti kolačiće već u odgovoru na `OPTIONS`, inače se stvarni zahtjev ne šalje. Atribut `SameSite` i blokiranje kolačića trećih strana mogu spriječiti slanje ili spremanje bez obzira na kod i zaglavlja.
+
 Važno je što se dogodilo prije te provjere. Kolačić je poslan već zbog `credentials: "include"`, a backend je zahtjev obradio. CORS zaglavlja odlučuju samo smije li naš kod pročitati odgovor. Zato backend ne smije pretpostaviti da zahtjev s ispravnim kolačićem dolazi s njegova frontenda; o tome više u predavanju o sigurnosti.
 
 Izvori: [MDN: RequestInit credentials](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit#credentials); [MDN: Access-Control-Allow-Credentials](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Credentials).

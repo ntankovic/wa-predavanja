@@ -39,6 +39,17 @@ Kroz kolegij se stalno vraćamo istim pitanjima: gdje su pravila aplikacije i nj
 
 Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje. Predavanja prate razvoj iste aplikacije za naručivanje.
 
+Dvanaest tjedana grupirano je u četiri cjeline. Svaka odgovara na jedno glavno pitanje o istoj aplikaciji: prvo je organiziramo, zatim čuvamo njezine podatke, onda je štitimo i činimo pouzdanom, a na kraju puštamo u rad.
+
+| Cjelina | Tjedni | Glavno pitanje |
+|:---|:---|:---|
+| Temelji backenda | 01–03 | Kako zahtjev stiže do backenda i kako organizirati kod koji ga obrađuje? |
+| Podaci i pristup | 04–06 | Kako sačuvati podatke, zaštititi ih od istodobnih promjena i odrediti tko ih smije mijenjati? |
+| Sigurnost i pouzdanost | 07–09 | Što kada netko pošalje zlonamjeran zahtjev ili dio sustava zakaže? |
+| Aplikacija u produkciji | 10–12 | Kako aplikaciju ubrzati, nadzirati i pustiti u rad? |
+
+Po tjednima:
+
 | Tjedan | Tema | Što radimo |
 |:--|:--------|:--------------------------|
 | 01 | Kako web aplikacije rade | Polazimo od poznatog frontenda i Firebasea. Pratimo kako preglednik traži podatke od poslužitelja i kako mu se vraća odgovor. |

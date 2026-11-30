@@ -143,7 +143,22 @@ Vrijeme: 4–5.5 min (1.5 min).
 Povežite poznati frontend s backendom. Pitajte: ako dva kupca naruče posljednji artikl, tko mora zaštititi zalihu? Primjer naručivanja služi učenju i nije zadana tema studentskog projekta.
 :::
 
-## Plan nastave · 1.–3. tjedan {.course-plan-slide}
+## Teme kolegija {.course-topics-slide}
+
+| Cjelina | Tjedni | Glavno pitanje |
+|:---|:---|:---|
+| Temelji backenda | 01–03 | Kako zahtjev stiže do backenda i kako organizirati kod koji ga obrađuje? |
+| Podaci i pristup | 04–06 | Kako sačuvati podatke, zaštititi ih od istodobnih promjena i odrediti tko ih smije mijenjati? |
+| Sigurnost i pouzdanost | 07–09 | Što kada netko pošalje zlonamjeran zahtjev ili dio sustava zakaže? |
+| Aplikacija u produkciji | 10–12 | Kako aplikaciju ubrzati, nadzirati i pustiti u rad? |
+
+::: {.notes}
+Vrijeme: 5.5–6.5 min (1 min).
+
+Pokažite četiri cjeline i glavno pitanje svake. Sve četiri prate istu aplikaciju za naručivanje: prvo je organiziramo, zatim čuvamo podatke, onda je štitimo i činimo pouzdanom, a na kraju puštamo u rad. Sljedeća četiri slajda kratko otvaraju svaku cjelinu po tjednima.
+:::
+
+## Temelji backenda · 1.–3. tjedan {.course-plan-slide}
 
 ::: {.plan-entry data-week="01"}
 **Kako web aplikacije rade**
@@ -164,12 +179,12 @@ Dogovaramo kako frontend traži podatke i šalje promjene backendu. Oblikujemo a
 :::
 
 ::: {.notes}
-Vrijeme: 5.5–6.25 min (0.75 min).
+Vrijeme: 6.5–7 min (0.5 min).
 
-Kratko povežite tri predavanja kroz razvoj iste aplikacije za naručivanje. Najavite što ćemo raditi; pojmove ćemo objasniti na pripadajućem predavanju. Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje.
+Kratko povežite tri predavanja cjeline kroz razvoj iste aplikacije za naručivanje. Najavite što ćemo raditi; pojmove ćemo objasniti na pripadajućem predavanju. Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje.
 :::
 
-## Plan nastave · 4.–6. tjedan {.course-plan-slide}
+## Podaci i pristup · 4.–6. tjedan {.course-plan-slide}
 
 ::: {.plan-entry data-week="04"}
 **Baze podataka i trajna pohrana**
@@ -190,12 +205,12 @@ Razlikujemo prijavu korisnika od provjere što taj korisnik smije raditi. Štiti
 :::
 
 ::: {.notes}
-Vrijeme: 6.25–7 min (0.75 min).
+Vrijeme: 7–7.5 min (0.5 min).
 
-Kratko povežite tri predavanja kroz razvoj iste aplikacije za naručivanje. Najavite što ćemo raditi; pojmove ćemo objasniti na pripadajućem predavanju. Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje.
+Kratko povežite tri predavanja cjeline kroz razvoj iste aplikacije za naručivanje. Najavite što ćemo raditi; pojmove ćemo objasniti na pripadajućem predavanju. Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje.
 :::
 
-## Plan nastave · 7.–9. tjedan {.course-plan-slide}
+## Sigurnost i pouzdanost · 7.–9. tjedan {.course-plan-slide}
 
 ::: {.plan-entry data-week="07"}
 **Sigurnost web aplikacija**
@@ -216,12 +231,12 @@ Razmatramo spor odgovor, nedostupnu uslugu i prekinutu vezu. Određujemo kada po
 :::
 
 ::: {.notes}
-Vrijeme: 7–7.75 min (0.75 min).
+Vrijeme: 7.5–8 min (0.5 min).
 
-Kratko povežite tri predavanja kroz razvoj iste aplikacije za naručivanje. Najavite što ćemo raditi; pojmove ćemo objasniti na pripadajućem predavanju. Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje.
+Kratko povežite tri predavanja cjeline kroz razvoj iste aplikacije za naručivanje. Najavite što ćemo raditi; pojmove ćemo objasniti na pripadajućem predavanju. Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje.
 :::
 
-## Plan nastave · 10.–12. tjedan {.course-plan-slide}
+## Aplikacija u produkciji · 10.–12. tjedan {.course-plan-slide}
 
 ::: {.plan-entry data-week="10"}
 **Performanse i skalabilnost**
@@ -242,9 +257,9 @@ Povezujemo dijelove aplikacije u sustav dostupan korisnicima. Razmatramo postavk
 :::
 
 ::: {.notes}
-Vrijeme: 7.75–8.5 min (0.75 min).
+Vrijeme: 8–8.5 min (0.5 min).
 
-Kratko povežite tri predavanja kroz razvoj iste aplikacije za naručivanje. Najavite što ćemo raditi; pojmove ćemo objasniti na pripadajućem predavanju. Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje.
+Kratko povežite tri predavanja cjeline kroz razvoj iste aplikacije za naručivanje. Najavite što ćemo raditi; pojmove ćemo objasniti na pripadajućem predavanju. Svako tehničko predavanje traje 90–120 minuta, uključujući raspravu i ponavljanje.
 :::
 
 ## Predznanje {.prerequisites-slide}

@@ -164,3 +164,10 @@
 .reveal .attendance-slide > h2::after { margin-left:auto; margin-right:auto; }
 .reveal .exam-process > h2::after { display:none; }
 .reveal .value-grid .card, .reveal .project-idea, .reveal .reuse-criterion { border-left: 6px solid var(--coral); }
+/* Topic blocks: one row per block, the guiding question gets the width. */
+.reveal .course-topics-slide table { font-size:0.74em; margin-top:8px; table-layout:fixed; }
+.reveal .course-topics-slide col { width:auto !important; }
+.reveal .course-topics-slide th, .reveal .course-topics-slide td { padding:0.55em 0.6em; vertical-align:top; }
+.reveal .course-topics-slide th:nth-child(1) { width:30%; }
+.reveal .course-topics-slide th:nth-child(2) { width:11%; }
+.reveal .course-topics-slide td:first-child { font-weight:600; color:var(--ink); }

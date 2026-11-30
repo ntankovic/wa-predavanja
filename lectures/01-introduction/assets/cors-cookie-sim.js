@@ -125,7 +125,9 @@
     } else {
       if (setCookie) {
         if (credentials) { state.jar = SID; js += note('Preglednik sprema sid=abc123.', 'cc-good'); }
-        else js += note('Set-Cookie zanemaren: odgovor drugog podrijetla bez credentials.', 'cc-warn');
+        else js += note(state.acac
+          ? "Set-Cookie zanemaren: Allow-Credentials samo dopušta; naš kod nije tražio credentials: 'include'."
+          : "Set-Cookie zanemaren: drugo podrijetlo, a naš kod nije tražio credentials: 'include'.", 'cc-warn');
       }
       // Uz credentials: 'include' * ne vrijedi; treba točno podrijetlo i Allow-Credentials: true.
       const originOk = include ? acao === client.origin : (acao === '*' || acao === client.origin);

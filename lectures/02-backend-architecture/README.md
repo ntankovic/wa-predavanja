@@ -49,7 +49,6 @@ Backend responsibilities; routing; controllers/handlers; business logic; service
 ## Otvorena pitanja
 
 - Pregled predavača: hrvatska skripta i slajdovi.
-- Fastify skica (s32) nije pokrenuta: u ovoj sesiji mreža je blokirana, pa `npm install fastify` nije moguć. Provjeriti s aktualnom verzijom.
 - Vanjski izvori (Fowler, Dijkstra, Twelve-Factor, OWASP, Node.js i Fastify dokumentacija) navedeni su bez otvaranja u ovoj sesiji; vidi `sources.md`.
 - Naredbe za Windows (PowerShell `$env:PORT=3001; npm start`) nisu isprobane.
 - Engleski prijevod.

@@ -146,7 +146,17 @@ Naivni poslužitelj tek je pokrenut; bilježnica (proizvod 7) ima zalihu 5. Šal
 
 > **Vrijeme za nastavu:** 18–21 min (3 min).
 
-Zahtjeve smo poslali naivnom poslužitelju (Node.js 20.11, lokalno). Rezultati:
+Zahtjeve smo poslali naivnom poslužitelju (Node.js 20.11, lokalno). Pokrećemo ga u mapi primjera, a zahtjeve šaljemo iz drugog terminala:
+
+```{.terminal code-line-numbers="false"}
+cd code/02-backend-architecture
+npm run naive
+# drugi terminal
+curl -X POST http://127.0.0.1:3000/orders -H 'Content-Type: application/json' \
+  -d '{"email":"a@b.hr","items":[{"productId":7,"quantity":2}]}'
+```
+
+Rezultati:
 
 | **Stavke** | **Status** | **Posljedica** |
 |:---|:---|:---|
@@ -159,7 +169,7 @@ Postoji i peti, manje vidljiv problem. Ako narudžba ima dvije stavke, a za drug
 
 Nijedan od ovih problema ne traži „bolju arhitekturu” da bi se popravio; svaki se može zakrpati još jednim `if`. Ali svaka zakrpa ulazi u istu funkciju, koja tako postaje sve duža i teža za provjeru. Arhitektura nam ne popravlja greške sama; pomaže da svako pravilo ima jedno očito mjesto i da ga možemo provjeriti bez pokretanja cijelog poslužitelja.
 
-> **Za nastavnika:** Demonstracija: `npm run naive` u `code/02-backend-architecture`, zatim četiri `curl` naredbe iz README-a ili iz bilješki. Nakon četvrte pokažite terminal: `SyntaxError` i proces je završio. Pitajte: koliko je korisnika pogođeno jednim neispravnim zahtjevom? Očekivano: svi.
+> **Za nastavnika:** Demonstracija: `npm run naive` u `code/02-backend-architecture`, zatim četiri `curl` naredbe iz bloka gore, mijenjajući samo `items`. Peti slučaj (olovke i ruksaci) pokažite u kodu: naivna verzija nema `GET /products`. Nakon četvrte pokažite terminal: `SyntaxError` i proces je završio. Pitajte: koliko je korisnika pogođeno jednim neispravnim zahtjevom? Očekivano: svi.
 
 ## Jedan handler, sedam poslova {#s08}
 
@@ -220,7 +230,7 @@ Isto mjesto hvata neočekivane greške: ako handler baci grešku koju nitko ne o
 
 Frameworci poput Fastifyja i Expressa nude isto, uz parametre u putanji (`/orders/:id`) i brže pretraživanje ruta.
 
-> **Za nastavnika:** Pokažite `GET /orders` → `405` i `GET /nesto` → `404` na pokrenutom backendu (`npm start`). Pitajte zašto je razlika korisna klijentu. Očekivano: 405 kaže da putanja postoji, ali ne s tom metodom.
+> **Za nastavnika:** Pokažite `GET /orders` → `405` i `GET /nesto` → `404` na pravom backendu: naivni proces je pao, pa sada pokrenite `npm start`. Pitajte zašto je razlika korisna klijentu. Očekivano: 405 kaže da putanja postoji, ali ne s tom metodom.
 
 ## Handler: HTTP ulaz i izlaz {#s11}
 
@@ -311,7 +321,7 @@ Važna je odluka što učiniti kad obavijest ne uspije. Narudžba je u tom trenu
 
 Odluka ima cijenu. Kupac možda neće dobiti e-poštu, a s `NOTIFIER=slow` svaki odgovor kasni tri sekunde jer servis čeka obavijest. Oba problema vode prema 8. predavanju, gdje e-poštu izdvajamo u pozadinski posao.
 
-> **Za nastavnika:** Pokažite `NOTIFIER=fail npm start` i jednu narudžbu. Pitajte: je li ispravno vratiti 201? Prihvatite raspravu; ključ je da odgovor ne smije tvrditi nešto netočno o spremljenoj narudžbi.
+> **Za nastavnika:** Zaustavite poslužitelj (`Ctrl+C`), pokrenite `NOTIFIER=fail npm start` i pošaljite jednu narudžbu. Pitajte: je li ispravno vratiti 201? Prihvatite raspravu; ključ je da odgovor ne smije tvrditi nešto netočno o spremljenoj narudžbi.
 
 ## POST /orders kroz dijelove {#s15}
 
@@ -438,7 +448,7 @@ test("cijena dolazi iz kataloga, ne iz zahtjeva", async () => {
 });
 ```
 
-Naredba `npm test` pokreće pet takvih testova ugrađenim modulom `node:test` za oko 60 ms: cijena iz kataloga, nedovoljna zaliha ne mijenja zalihu, neispravna količina, neuspjela obavijest ne poništava narudžbu i jedna obavijest po narudžbi. Rezultat lokalno: `# pass 5`, `# fail 0`.
+Naredba `npm test` pokreće pet takvih testova ugrađenim modulom `node:test` za manje od desetinke sekunde: cijena iz kataloga, nedovoljna zaliha ne mijenja zalihu, neispravna količina, neuspjela obavijest ne poništava narudžbu i jedna obavijest po narudžbi. Rezultat lokalno: `# pass 5`, `# fail 0`.
 
 Test koji prolazi ne dokazuje da je kod ispravan u svim uvjetima. Ovi testovi, na primjer, ne otkrivaju utrku dvaju istodobnih zahtjeva. Testiranje detaljnije obrađujemo u 11. predavanju.
 
