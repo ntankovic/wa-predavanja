@@ -50,6 +50,13 @@ def main():
             parser.error(f'Missing source: {source / filename}')
     elif args.lecture:
         parser.error('The book target does not take a lecture name.')
+    if args.target == 'slides':
+        # The corner QR on every slide is built from the attendance slide (lecturer decision 2026-12-01).
+        deck_source = source / ('slides.hr.qmd' if args.lang == 'hr' else 'slides.qmd')
+        if deck_source.is_file() and not re.search(
+                r'^## .*\{#attendance [^}]*\}\s*\n(?:(?!^## ).)*!\[', deck_source.read_text(), re.M | re.S):
+            parser.error(f'{deck_source.relative_to(ROOT)} needs an attendance slide with a QR image '
+                         '(## ... {#attendance .attendance-slide}); copy it from lectures/_template.')
 
     output_root = ROOT / 'output' / ('hr' if args.lang == 'hr' else '')
     localized_sources = []

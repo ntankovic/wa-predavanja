@@ -10,6 +10,28 @@ from browser_runtime import launch_browser
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Attendance QR in the corner: hidden on the title and attendance slides, elsewhere visible,
+# loaded, just left of the FIPU logo and vertically centred on it (lecturer decision 2026-12-01).
+CORNER_QR_CHECK = '''() => {
+  const q = document.querySelector('.qr-corner'), cur = Reveal.getCurrentSlide();
+  if (!q) return 'missing (deck needs a {#attendance} slide with a QR image)';
+  const hidden = getComputedStyle(q).display === 'none';
+  if (cur.id === 'title-slide' || cur.id === 'attendance') return hidden ? null : 'visible on ' + cur.id;
+  if (hidden) return 'hidden';
+  const img = q.querySelector('img');
+  if (!img.complete || !img.naturalWidth) return 'image not loaded';
+  const logo = document.querySelector('.reveal .slide-logo');
+  if (!logo) return 'no slide logo to align with';
+  const a = q.getBoundingClientRect(), b = logo.getBoundingClientRect();
+  const issues = [];
+  if (Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) > 2) issues.push('not vertically centred on logo');
+  if (Math.abs(a.height - b.height * 0.9) > 2 || Math.abs(a.width - a.height) > 1) issues.push('size ' + a.width + 'x' + a.height);
+  const gap = b.left - a.right;
+  if (gap < 4 || gap > b.height * 0.6) issues.push('gap to logo ' + Math.round(gap) + 'px');
+  if (a.left < 0 || a.bottom > innerHeight) issues.push('outside viewport');
+  return issues.length ? issues.join('; ') : null;
+}'''
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -56,6 +78,9 @@ def main():
                 for index in range(count):
                     page.evaluate('(index) => Reveal.slide(index)', index)
                     page.wait_for_timeout(350)
+                    corner = page.evaluate(CORNER_QR_CHECK)
+                    if corner:
+                        problems.append({'slide': index+1, 'corner_qr': corner})
                     overflow = page.evaluate('''() => {
                       const slide = Reveal.getCurrentSlide(), r = slide.getBoundingClientRect();
                       return [...slide.querySelectorAll('h1,h2,p,li,img,table')]

@@ -144,3 +144,5 @@ Source: lecturer-supplied instruction "Uputa: slajdovi Zašto dolaziti na predav
 - Defence and oral exam exist (confirmed rules above), so "Prioriteti", "Rasprava s kolegama" and "usmjereni na ocjenu" stay, adapted to name both.
 - Wording pending lecturer confirmation: "Ako samo slušate, oni vam mogu biti jednako dobri" and the "usmjereni na ocjenu" row.
 - Diagram rule from RS (WA card style, right-angle arrows, no large coloured labels inside diagrams) is already met by `scripts/diagram_style.py`; no existing diagram was redrawn.
+
+2026-12-01 — English deck aligned with the Croatian one: the attendance slide now uses `assets/attendance-wa.png` and `https://bit.ly/wa-tu-sam` instead of the source-course `attendance-qr.svg` (`bit.ly/rs-tu-sam`). The corner QR on every slide reuses this image, so it no longer points to the source course either.

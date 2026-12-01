@@ -47,10 +47,9 @@ Explain that attendance is optional. Ask attending students to use the QR code o
 
 ::: {.attendance-content}
 
-![](assets/attendance-qr.svg){width=455.4 height=455.4 fig-alt="QR code for marking your presence"}
+[![](assets/attendance-wa.png){width=455 height=455 fig-alt="QR code for marking attendance in the Web Applications course."}](https://bit.ly/wa-tu-sam)
 
-[http://bit.ly/rs-tu-sam](http://bit.ly/rs-tu-sam)
-
+[bit.ly/wa-tu-sam](https://bit.ly/wa-tu-sam)
 :::
 
 ::: {.notes}
