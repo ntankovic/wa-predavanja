@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web aplikacije · Predavanja</title>
+<meta name="description" content="Slajdovi predavanja iz kolegija Web aplikacije, Fakultet informatike u Puli.">
+<link rel="icon" href="fipu-logo.svg">
+<style>
+  :root {
+    --bg: #f5f7f9; --surface: #ffffff; --ink: #1e2b36; --muted: #5b6875; --line: #dde3e8;
+    --accent: #1585b4; --accent-ink: #ffffff; --accent-soft: #e3f1f7; --cover: #1e2b36; --cover-ink: #e6edf3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11181f; --surface: #1a232c; --ink: #e6edf3; --muted: #9aa7b3; --line: #2b3742;
+      --accent: #4fb3dd; --accent-ink: #0d1a22; --accent-soft: #17303d; --cover: #0b1117; --cover-ink: #e6edf3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 "Source Sans Pro", "Source Sans 3", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header { background: var(--surface); border-bottom: 4px solid var(--accent); }
+  .hero { display: flex; gap: 24px; align-items: center; padding: 36px 16px 32px; }
+  .logo { width: 84px; height: 84px; flex: none; background: #fff; border-radius: 14px; padding: 8px; }
+  .hero p { margin: 0; color: var(--muted); }
+  .hero h1 { margin: 2px 0 6px; font-size: clamp(28px, 5vw, 40px); line-height: 1.1; letter-spacing: -0.01em; }
+  .hero .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .hero .links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .hero .links a:hover { text-decoration: underline; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 40px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(16, 32, 48, .12); }
+  .cover { position: relative; display: block; height: 76px; background: var(--cover); text-decoration: none;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.09) 1px, transparent 0);
+    background-size: 18px 18px; }
+  .cover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); }
+  .num { position: absolute; left: 16px; bottom: 8px; font-size: 42px; font-weight: 700; line-height: 1;
+    color: var(--cover-ink); opacity: .92; font-variant-numeric: tabular-nums; }
+  .body { padding: 12px 16px 14px; display: flex; flex-direction: column; flex: 1; }
+  .kicker { margin: 0; font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+  .card h3 { margin: 3px 0 4px; font-size: 17px; line-height: 1.25; }
+  .card h3 a { text-decoration: none; }
+  .facts { margin: 0; color: var(--muted); font-size: 13px; }
+  .updated { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; }
+  .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn { display: inline-block; padding: 4px 8px; border-radius: 6px; white-space: nowrap; background: var(--accent); color: var(--accent-ink);
+    font-weight: 600; font-size: 12.5px; text-decoration: none; border: 1px solid var(--accent); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-soft); filter: none; }
+  .plan { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .plan li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 20px; }
+  .plan li + li { border-top: 1px solid var(--line); }
+  .plan strong { display: block; }
+  .plan span { color: var(--muted); font-size: 15px; }
+  .progress { display: flex; align-items: center; gap: 5px; flex: none; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); }
+  .dot.on { background: var(--accent); }
+  .progress em { font-style: normal; font-size: 13px; color: var(--muted); margin-left: 6px; min-width: 104px; }
+  footer.wrap { margin-top: 48px; margin-bottom: 32px; color: var(--muted); font-size: 14px; }
+  kbd { font: 12px/1 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px;
+    border-radius: 4px; padding: 2px 5px; background: var(--surface); }
+  @media (max-width: 560px) {
+    .hero { flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 24px; }
+    .logo { width: 64px; height: 64px; }
+    .plan li { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <img class="logo" src="fipu-logo.svg" alt="FIPU">
+    <div>
+      <p>Fakultet informatike · Sveučilište Jurja Dobrile u Puli</p>
+      <h1>Web aplikacije</h1>
+      <p>izv. prof. dr. sc. Nikola Tanković · slajdovi predavanja</p>
+      <div class="links"><a href="https://e-ucenje.unipu.hr" target="_blank" rel="noopener">Moodle (e-učenje)</a><a href="https://ntankovic.unipu.hr/wa" target="_blank" rel="noopener">Javni web kolegija</a></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>Objavljena predavanja</h2>
+  <div class="grid">
+      <article class="card">
+        <a class="cover" href="00-course-introduction.html" target="_blank" rel="noopener" aria-label="Otvori slajdove: Uvod u kolegij i pravila polaganja">
+          <span class="num">00</span>
+        </a>
+        <div class="body">
+          <p class="kicker">Uvod</p>
+          <h3><a href="00-course-introduction.html" target="_blank" rel="noopener">Uvod u kolegij i pravila polaganja</a></h3>
+          <p class="facts">24 min · 27 slajdova · v1.6</p>
+          <p class="updated">Izmijenjeno <time datetime="2026-11-30T13:44:15+01:00">30. 11. 2026. u 13:44</time></p>
+          <div class="actions">
+            <a class="btn" href="00-course-introduction.html" target="_blank" rel="noopener">Otvori slajdove</a><a class="btn ghost" href="pdf/00-course-introduction.pdf" download>PDF skripta</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="01-introduction.html" target="_blank" rel="noopener" aria-label="Otvori slajdove: Klijent, poslužitelj i HTTP">
+          <span class="num">01</span>
+        </a>
+        <div class="body">
+          <p class="kicker">Predavanje 01</p>
+          <h3><a href="01-introduction.html" target="_blank" rel="noopener">Klijent, poslužitelj i HTTP</a></h3>
+          <p class="facts">120 min · 54 slajda · v1.43</p>
+          <p class="updated">Izmijenjeno <time datetime="2026-11-30T13:44:15+01:00">30. 11. 2026. u 13:44</time></p>
+          <div class="actions">
+            <a class="btn" href="01-introduction.html" target="_blank" rel="noopener">Otvori slajdove</a><a class="btn ghost" href="pdf/01-introduction.pdf" download>PDF skripta</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="cover" href="02-backend-architecture.html" target="_blank" rel="noopener" aria-label="Otvori slajdove: Arhitektura backend aplikacije">
+          <span class="num">02</span>
+        </a>
+        <div class="body">
+          <p class="kicker">Predavanje 02</p>
+          <h3><a href="02-backend-architecture.html" target="_blank" rel="noopener">Arhitektura backend aplikacije</a></h3>
+          <p class="facts">105 min · 40 slajdova · v1.13</p>
+          <p class="updated">Izmijenjeno <time datetime="2026-11-30T13:44:15+01:00">30. 11. 2026. u 13:44</time></p>
+          <div class="actions">
+            <a class="btn" href="02-backend-architecture.html" target="_blank" rel="noopener">Otvori slajdove</a><a class="btn ghost" href="pdf/02-backend-architecture.pdf" download>PDF skripta</a>
+          </div>
+        </div>
+      </article>
+  </div>
+
+  <h2>Plan kolegija</h2>
+  <ul class="plan">
+        <li>
+          <div><strong>Temelji backenda</strong><span>Kako zahtjev stiže do backenda i kako organizirati kod koji ga obrađuje?</span></div>
+          <div class="progress" aria-label="2 od 3 objavljeno"><a class="dot on" href="01.html" target="_blank" rel="noopener" title="01 · Kako web aplikacije rade"></a><a class="dot on" href="02.html" target="_blank" rel="noopener" title="02 · Arhitektura backend aplikacije"></a><span class="dot" title="03 · REST i dizajn API-ja"></span><em>2 od 3 objavljeno</em></div>
+        </li>
+        <li>
+          <div><strong>Podaci i pristup</strong><span>Kako sačuvati podatke, zaštititi ih od istodobnih promjena i odrediti tko ih smije mijenjati?</span></div>
+          <div class="progress" aria-label="u pripremi"><span class="dot" title="04 · Baze podataka i trajna pohrana"></span><span class="dot" title="05 · Transakcije i konkurentnost"></span><span class="dot" title="06 · Autentikacija i autorizacija"></span><em>u pripremi</em></div>
+        </li>
+        <li>
+          <div><strong>Sigurnost i pouzdanost</strong><span>Što kada netko pošalje zlonamjeran zahtjev ili dio sustava zakaže?</span></div>
+          <div class="progress" aria-label="u pripremi"><span class="dot" title="07 · Sigurnost web aplikacija"></span><span class="dot" title="08 · Asinkrona obrada u backendu"></span><span class="dot" title="09 · Pouzdanost i obrada pogrešaka"></span><em>u pripremi</em></div>
+        </li>
+        <li>
+          <div><strong>Aplikacija u produkciji</strong><span>Kako aplikaciju ubrzati, nadzirati i pustiti u rad?</span></div>
+          <div class="progress" aria-label="u pripremi"><span class="dot" title="10 · Performanse i skalabilnost"></span><span class="dot" title="11 · Testiranje, praćenje i dijagnostika"></span><span class="dot" title="12 · Implementacija i rad u produkciji"></span><em>u pripremi</em></div>
+        </li>
+  </ul>
+</main>
+<footer class="wrap">
+  Slajdovi se otvaraju u pregledniku. <kbd>F</kbd> cijeli zaslon · <kbd>S</kbd> bilješke · <kbd>Esc</kbd> pregled svih slajdova.
+  Ažurirano 01. 12. 2026.
+</footer>
+<script>
+  // When embedded (e.g. in Moodle), report the page height so the parent can size its iframe.
+  if (window.parent !== window) {
+    const sendHeight = () => parent.postMessage({ rsHeight: document.documentElement.scrollHeight }, '*');
+    window.addEventListener('load', sendHeight);
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+</script>
+</body>
+</html>
